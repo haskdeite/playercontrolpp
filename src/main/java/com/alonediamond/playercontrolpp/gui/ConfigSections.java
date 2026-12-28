@@ -31,6 +31,7 @@ final class ConfigSections {
 
     static final List<IConfigBase> HOTKEYS = List.of(
             Hotkeys.OPEN_CONFIG_GUI, Hotkeys.AUTO_FORWARD, Hotkeys.QUICK_TURN, Hotkeys.RECORDING_TOGGLE,
+            Hotkeys.RECORDING_PLAY, Hotkeys.RECORDING_STOP,
             Hotkeys.AUTO_CACHE_NEARBY_CONTAINERS, Hotkeys.CACHE_SCHEMATIC_SELECTION_CONTAINERS,
             Hotkeys.WATER_FILL_TOGGLE);
 
