@@ -56,6 +56,8 @@ public final class Configs implements IConfigHandler {
         public static final ConfigHotkey AUTO_FORWARD = hotkey("autoForward");
         public static final ConfigHotkey QUICK_TURN = hotkey("quickTurn");
         public static final ConfigHotkey RECORDING_TOGGLE = hotkey("recordingToggle");
+        public static final ConfigHotkey RECORDING_PLAY = hotkey("recordingPlay");
+        public static final ConfigHotkey RECORDING_STOP = hotkey("recordingStop");
         public static final ConfigHotkey BARITONE_AUTO_GATHER = hotkey("baritoneAutoGather");
         public static final ConfigHotkey AUTO_CACHE_NEARBY_CONTAINERS = hotkey("autoCacheNearbyContainers");
         public static final ConfigHotkey CACHE_SCHEMATIC_SELECTION_CONTAINERS =
