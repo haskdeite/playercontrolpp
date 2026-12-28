@@ -22,6 +22,7 @@ import fi.dy.masa.malilib.util.StringUtils;
 import net.minecraft.client.Minecraft;
 
 import java.util.function.Consumer;
+import java.util.List;
 
 public final class KeybindCallbacks {
     private KeybindCallbacks() {}
