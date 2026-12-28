@@ -33,6 +33,8 @@ public final class KeybindCallbacks {
         Hotkeys.AUTO_FORWARD.getKeybind().setCallback(inGame(AutoForwardFeature::toggle));
         Hotkeys.QUICK_TURN.getKeybind().setCallback(inGame(QuickTurnFeature::execute));
         Hotkeys.RECORDING_TOGGLE.getKeybind().setCallback((action, key) -> toggleRecording(action));
+        Hotkeys.RECORDING_PLAY.getKeybind().setCallback(inGame(mc -> playRecording()));
+        Hotkeys.RECORDING_STOP.getKeybind().setCallback(inGame(mc -> RecordingManager.getInstance().getPlayer().stop()));
         Hotkeys.BARITONE_AUTO_GATHER.getKeybind().setCallback(inGame(mc -> AutoMaterialGatherer.getInstance().toggle()));
         Hotkeys.AUTO_CACHE_NEARBY_CONTAINERS.getKeybind().setCallback(inGame(AutoCacheNearbyContainersFeature::toggle));
         Hotkeys.CACHE_SCHEMATIC_SELECTION_CONTAINERS.getKeybind().setCallback(
@@ -94,5 +96,14 @@ public final class KeybindCallbacks {
         if (!recorder.startRecording(StringUtils.translate("playercontrolpp.gui.recording.new_recording"))) return false;
         ScreenCompat.setScreen(mc, null);
         return true;
+    }
+
+    private static void playRecording() {
+        RecordingManager manager = RecordingManager.getInstance();
+        manager.loadRecordings();
+        List<RecordingFile> recordings = manager.getRecordings();
+        if (recordings.isEmpty()) return;
+        RecordingFile last = recordings.get(recordings.size() - 1);
+        manager.getPlayer().start(last, 0); // 0 = loop infinito
     }
 }
